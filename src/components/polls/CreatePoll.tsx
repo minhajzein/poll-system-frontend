@@ -4,6 +4,11 @@ import { FaRegTrashAlt } from 'react-icons/fa'
 import * as Yup from 'yup'
 import { useCreatePollMutation } from '../../api/pollApi/mutations'
 
+interface PollFormValues {
+	question: string
+	options: string[]
+}
+
 function CreatePoll({ isOpen, setIsOpen }: any) {
 	const [createPoll, { isLoading }] = useCreatePollMutation()
 	const handleCancel = () => {
@@ -15,7 +20,7 @@ function CreatePoll({ isOpen, setIsOpen }: any) {
 		formik.setFieldValue('options', updated)
 	}
 
-	const formik = useFormik({
+	const formik = useFormik<PollFormValues>({
 		initialValues: { question: '', options: ['', ''] },
 		validationSchema: Yup.object({
 			question: Yup.string()
@@ -71,7 +76,7 @@ function CreatePoll({ isOpen, setIsOpen }: any) {
 						<div className='text-red-500 text-sm'>{formik.errors.question}</div>
 					)}
 				</div>
-				{formik.values.options.map((option, index) => (
+				{formik.values.options.map((_, index) => (
 					<div key={index} className='flex flex-col gap-2'>
 						<label htmlFor={`options[${index}]`}>Option {index + 1}</label>
 						<div className='flex gap-2 w-full justify-between'>
@@ -93,10 +98,10 @@ function CreatePoll({ isOpen, setIsOpen }: any) {
 							</button>
 						</div>
 
-						{formik.touched.options?.[index] &&
-							formik.errors.options?.[index] && (
+						{(formik.touched.options as boolean[] | undefined)?.[index] &&
+							(formik.errors.options as string[] | undefined)?.[index] && (
 								<div className='text-red-500 text-sm'>
-									{formik.errors.options[index]}
+									{(formik.errors.options as string[])[index]}
 								</div>
 							)}
 					</div>

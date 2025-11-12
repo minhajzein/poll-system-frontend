@@ -1,4 +1,4 @@
-import type { IVotes } from "./Vote"
+import type { IVotes } from './Vote'
 
 export interface IPoll {
 	_id: string
